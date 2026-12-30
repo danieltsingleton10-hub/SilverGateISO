@@ -1,0 +1,16 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glasswater-iso
+          path: glasswater.iso
+          compression-level: 0
